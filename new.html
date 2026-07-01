@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ShareMart</title>
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+  }
+
+  body {
+    height: 100vh;
+    background: radial-gradient(circle at top, #1e3a8a, #0f172a);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+  }
+
+  .app {
+    width: 90%;
+    max-width: 1000px;
+    display: flex;
+    gap: 20px;
+  }
+
+  /* LEFT PRODUCTS */
+  .products {
+    flex: 2;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  .card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 15px;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .card:hover {
+    transform: translateY(-5px);
+    background: rgba(255,255,255,0.15);
+  }
+
+  .card h3 {
+    margin-bottom: 6px;
+  }
+
+  .price {
+    color: #22c55e;
+    font-weight: bold;
+    margin-top: 5px;
+  }
+
+  /* RIGHT PANEL */
+  .panel {
+    flex: 1;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 16px;
+    padding: 20px;
+    height: fit-content;
+  }
+
+  .panel h2 {
+    margin-bottom: 10px;
+  }
+
+  .selected {
+    margin: 10px 0;
+    padding: 10px;
+    background: rgba(34,197,94,0.15);
+    border-radius: 10px;
+    font-size: 14px;
+  }
+
+  input, textarea {
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    background: rgba(255,255,255,0.1);
+    color: white;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #cbd5e1;
+  }
+
+  button {
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #22c55e, #06b6d4);
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    transform: scale(1.05);
+  }
+
+  .title {
+    position: absolute;
+    top: 20px;
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 1px;
+  }
+
+</style>
+</head>
+
+<body>
+
+<div class="title">✨ ShareMart - Email Shopping</div>
+
+<div class="app">
+
+  <!-- PRODUCTS -->
+  <div class="products">
+
+    <div class="card" onclick="selectProduct('AirPods Pro Clone', 2499)">
+      <h3>AirPods Pro Clone</h3>
+      <p>Noise cancel + deep bass</p>
+      <div class="price">₹2499</div>
+    </div>
+
+    <div class="card" onclick="selectProduct('Smart LED Lamp', 899)">
+      <h3>Smart LED Lamp</h3>
+      <p>RGB control via app</p>
+      <div class="price">₹899</div>
+    </div>
+
+    <div class="card" onclick="selectProduct('Fitness Band', 1299)">
+      <h3>Fitness Band</h3>
+      <p>Heart rate + steps tracking</p>
+      <div class="price">₹1299</div>
+    </div>
+
+    <div class="card" onclick="selectProduct('Gaming Keyboard', 1999)">
+      <h3>Gaming Keyboard</h3>
+      <p>RGB mechanical feel</p>
+      <div class="price">₹1999</div>
+    </div>
+
+  </div>
+
+  <!-- PANEL -->
+  <div class="panel">
+    <h2>Send via Email</h2>
+
+    <div id="selected" class="selected">
+      No product selected
+    </div>
+
+    <input type="email" id="email" placeholder="Receiver email" />
+    <textarea id="msg" rows="5" placeholder="Write message..."></textarea>
+
+    <button onclick="sendMail()">Send Email</button>
+  </div>
+
+</div>
+
+<script>
+  let product = "";
+  let price = "";
+
+  function selectProduct(name, cost) {
+    product = name;
+    price = cost;
+
+    document.getElementById("selected").innerText =
+      `Selected: ${name} | ₹${cost}`;
+  }
+
+  function sendMail() {
+    const email = document.getElementById("email").value;
+    const msg = document.getElementById("msg").value;
+
+    if (!product) {
+      alert("Select a product first!");
+      return;
+    }
+
+    const subject = `🔥 Check this product: ${product}`;
+
+    const body =
+`Hey!
+
+I found this product for you:
+
+Product: ${product}
+Price: ₹${price}
+
+Message:
+${msg}
+
+Sent via ShareMart`;
+
+    window.location.href =
+      `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+</script>
+
+</body>
+</html>
